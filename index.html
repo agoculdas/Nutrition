@@ -1880,12 +1880,12 @@
 const { useState, useEffect, useMemo, useCallback, useRef, useContext } = React;
 
 const DEFAULT_TARGETS = {
-  protein: 170,
-  caloriesTarget: 2200,
-  caloriesFloor: 1800,
-  fat: { min: 70, max: 80 },
-  carbs: { min: 180, max: 220 },
-  fiber: { min: 25, max: 30 },
+  protein: 140,
+  caloriesTarget: 2000,
+  caloriesFloor: 1500,
+  fat: { min: 55, max: 75 },
+  carbs: { min: 180, max: 250 },
+  fiber: { min: 25, max: 35 },
 };
 
 const TargetsContext = React.createContext(DEFAULT_TARGETS);
@@ -1907,86 +1907,86 @@ function mergeTargets(loaded) {
 
 const PRESETS = [
   // === Protein anchors (ppKc > 10) ===
-  { name: 'Shake A', sub: '1.5 whey + banana + oats + yogurt + skim milk', kcal: 548, p: 60.5, f: 7, c: 67.5, fiber: 6, cat: 'anchor', tags: ['breakfast', 'shake', 'staple'], cuisine: 'generic' },
-  { name: 'Shake B', sub: '2 whey + banana + skim milk (max slack)', kcal: 428, p: 59, f: 4, c: 39, fiber: 3, cat: 'anchor', tags: ['breakfast', 'shake'], cuisine: 'generic' },
-  { name: 'Grilled prawns 250g', sub: 'plain grilled, minimal oil', kcal: 250, p: 50, f: 3, c: 0, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner', 'high-confidence'], cuisine: 'generic' },
-  { name: 'Chicken seekh kebab × 3', sub: 'chicken mince, grilled', kcal: 420, p: 60, f: 18, c: 6, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner', 'high-confidence'], cuisine: 'indian' },
-  { name: 'Chicken seekh kebab × 2', sub: 'chicken mince, grilled', kcal: 280, p: 40, f: 12, c: 4, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner', 'high-confidence', 'staple'], cuisine: 'indian' },
-  { name: 'Prawn tikka 200g', sub: '', kcal: 240, p: 38, f: 8, c: 2, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'indian' },
-  { name: 'Tandoori chicken (2 legs)', sub: 'yogurt marinade, tandoor/oven, no butter baste', kcal: 350, p: 44, f: 16, c: 2, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'indian' },
-  { name: 'Chicken tikka 200g', sub: 'boneless thigh, grilled', kcal: 300, p: 40, f: 14, c: 2, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'indian' },
-  { name: 'Teriyaki chicken + veg (no rice)', sub: '200g thigh, glazed, steamed veg', kcal: 345, p: 42, f: 12, c: 18, fiber: 3, cat: 'anchor', tags: ['lunch', 'dinner', 'staple'], cuisine: 'asian' },
-  { name: 'Chicken meatballs + marinara', sub: '240g raw mince → 6 meatballs + 150ml sauce, no pasta', kcal: 320, p: 38, f: 14, c: 14, fiber: 2, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'continental' },
-  { name: 'Grilled calamari 200g', sub: '', kcal: 210, p: 36, f: 6, c: 2, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'generic' },
-  { name: 'Chicken breast grilled 200g', sub: 'pure protein, boring but effective', kcal: 330, p: 62, f: 7, c: 0, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner', 'high-confidence'], cuisine: 'generic' },
-  { name: 'Hung curd 200g', sub: '', kcal: 130, p: 20, f: 4, c: 8, fiber: 0, cat: 'anchor', tags: ['snack', 'high-confidence'], cuisine: 'generic' },
-  { name: 'Whey + water', sub: 'emergency protein, 1 scoop', kcal: 120, p: 25, f: 2, c: 3, fiber: 0, cat: 'anchor', tags: ['snack', 'high-confidence'], cuisine: 'generic' },
-  { name: 'Greek yogurt 100g', sub: '', kcal: 65, p: 10, f: 2, c: 4, fiber: 0, cat: 'anchor', tags: ['snack', 'high-confidence', 'staple'], cuisine: 'generic' },
-  { name: 'Greek yogurt 200g', sub: '', kcal: 130, p: 20, f: 4, c: 8, fiber: 0, cat: 'anchor', tags: ['snack', 'high-confidence'], cuisine: 'generic' },
+  { name: 'Chicken breast (grilled) 200g', sub: 'plain protein base', kcal: 330, p: 62, f: 7, c: 0, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner', 'staple'], cuisine: 'generic' },
+  { name: 'Protein shake', sub: '1 scoop whey + banana + milk', kcal: 350, p: 40, f: 5, c: 38, fiber: 2, cat: 'anchor', tags: ['breakfast', 'shake', 'staple'], cuisine: 'generic' },
+  { name: 'Whey + water', sub: 'quick protein, 1 scoop', kcal: 120, p: 25, f: 2, c: 3, fiber: 0, cat: 'anchor', tags: ['snack'], cuisine: 'generic' },
+  { name: 'Greek yogurt 200g', sub: 'plain, non-fat', kcal: 130, p: 20, f: 4, c: 8, fiber: 0, cat: 'anchor', tags: ['snack', 'staple'], cuisine: 'generic' },
+  { name: 'White fish (grilled) 200g', sub: 'cod, tilapia, or similar', kcal: 220, p: 44, f: 4, c: 0, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'generic' },
+  { name: 'Cottage cheese 150g', sub: '', kcal: 145, p: 20, f: 5, c: 6, fiber: 0, cat: 'anchor', tags: ['snack'], cuisine: 'generic' },
+  { name: 'Steak (sirloin 200g) + veg', sub: 'lean cut, trimmed', kcal: 420, p: 52, f: 22, c: 4, fiber: 2, cat: 'anchor', tags: ['dinner'], cuisine: 'american' },
+  { name: 'BBQ pulled chicken', sub: 'shredded, light sauce', kcal: 300, p: 40, f: 10, c: 12, fiber: 1, cat: 'anchor', tags: ['dinner'], cuisine: 'american' },
+  { name: 'Shrimp & tomato (no pasta)', sub: 'garlic, olive oil, tomato', kcal: 240, p: 36, f: 6, c: 8, fiber: 2, cat: 'anchor', tags: ['dinner'], cuisine: 'mediterranean' },
+  { name: 'Teriyaki chicken + veg (no rice)', sub: 'glazed thigh, steamed veg', kcal: 345, p: 42, f: 12, c: 18, fiber: 3, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'asian' },
+  { name: 'Shrimp ceviche', sub: 'lime-cured shrimp, onion, cilantro', kcal: 200, p: 30, f: 4, c: 12, fiber: 2, cat: 'anchor', tags: ['lunch'], cuisine: 'mexican' },
+  { name: 'Tandoori chicken (2 legs)', sub: 'yogurt marinade, no butter baste', kcal: 350, p: 44, f: 16, c: 2, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'indian' },
+  { name: 'Chicken tikka 200g', sub: 'boneless, grilled', kcal: 300, p: 40, f: 14, c: 2, fiber: 0, cat: 'anchor', tags: ['lunch', 'dinner'], cuisine: 'indian' },
 
   // === Balanced meals (6–10 g/100kcal) ===
-  { name: 'Chicken meatballs + marinara + lentil pasta', sub: '240g mince + 150ml sauce + 100g dry lentil pasta', kcal: 670, p: 63, f: 16, c: 64, fiber: 10, cat: 'balanced', tags: ['dinner', 'complete', 'staple'], cuisine: 'continental' },
-  { name: 'Lamb meatballs + marinara + lentil pasta', sub: '240g mince + 150ml sauce + 100g dry lentil pasta', kcal: 780, p: 63, f: 28, c: 62, fiber: 10, cat: 'balanced', tags: ['dinner', 'complete'], cuisine: 'continental' },
-  { name: 'Chicken enchiladas + guac', sub: '2 Mill\'d tortillas, ground chicken, enchilada sauce, cheese, guac', kcal: 642, p: 66, f: 21.4, c: 31.2, fiber: 5.4, cat: 'balanced', tags: ['dinner', 'tex-mex', 'staple'], cuisine: 'tex-mex' },
-  { name: 'Chicken enchiladas + guac + bean rice', sub: '2 enchiladas, guac, bean-heavy rice', kcal: 840, p: 74, f: 28, c: 56, fiber: 11, cat: 'balanced', tags: ['dinner', 'tex-mex', 'complete'], cuisine: 'tex-mex' },
-  { name: 'Chilli con carne (chicken)', sub: 'chicken mince, kidney beans, tomato base', kcal: 530, p: 49, f: 24.5, c: 32, fiber: 6, cat: 'balanced', tags: ['dinner'], cuisine: 'tex-mex' },
-  { name: 'Chicken stir fry', sub: '200g thigh, veg, 1 tbsp oil, soy/oyster sauce', kcal: 460, p: 42, f: 26, c: 16, fiber: 3, cat: 'balanced', tags: ['dinner'], cuisine: 'asian' },
-  { name: 'Greek chicken + roasted veg', sub: '200g thigh, lemon oregano, olive oil, roasted veg', kcal: 450, p: 40, f: 26, c: 14, fiber: 3, cat: 'balanced', tags: ['dinner'], cuisine: 'continental' },
-  { name: 'Lamb meatballs + marinara', sub: '240g mince → 6 meatballs + 150ml sauce, no pasta', kcal: 430, p: 38, f: 26, c: 12, fiber: 2, cat: 'balanced', tags: ['dinner'], cuisine: 'continental' },
-  { name: 'Chicken tacos × 3', sub: 'ground chicken, high-protein tortillas, toppings', kcal: 610, p: 63, f: 21, c: 28, fiber: 4, cat: 'balanced', tags: ['dinner', 'tex-mex'], cuisine: 'tex-mex' },
-  { name: 'Chicken shawarma plate', sub: 'chicken, hummus, salad, pita', kcal: 550, p: 42, f: 22, c: 45, fiber: 3, cat: 'balanced', tags: ['lunch', 'takeaway'], cuisine: 'middle-eastern' },
-  { name: 'Prawn khao suey', sub: '250g prawns, coconut milk, egg noodles, toppings', kcal: 805, p: 59, f: 40.5, c: 44, fiber: 2, cat: 'balanced', tags: ['dinner', 'complete'], cuisine: 'asian' },
-  { name: 'Chicken khao suey', sub: '200g thigh, coconut milk, egg noodles, toppings', kcal: 815, p: 47, f: 50, c: 44, fiber: 2, cat: 'balanced', tags: ['dinner', 'complete'], cuisine: 'asian' },
-  { name: 'Chilli con carne (lamb)', sub: 'lamb mince, kidney beans, tomato base', kcal: 660, p: 47, f: 38.5, c: 32, fiber: 6, cat: 'balanced', tags: ['dinner'], cuisine: 'tex-mex' },
-  { name: 'Teriyaki chicken + rice', sub: '200g thigh, glazed, 1 cup rice', kcal: 605, p: 47, f: 13, c: 76, fiber: 1, cat: 'balanced', tags: ['dinner'], cuisine: 'asian' },
-  { name: 'Larb gai', sub: 'Thai chicken salad — mince, lime, fish sauce, herbs', kcal: 300, p: 35, f: 14, c: 8, fiber: 2, cat: 'balanced', tags: ['lunch', 'dinner'], cuisine: 'asian' },
-  { name: '2× mutton seekh kebab + roti', sub: '', kcal: 430, p: 33, f: 24, c: 19, fiber: 2, cat: 'balanced', tags: ['lunch', 'dinner'], cuisine: 'indian' },
-  { name: 'Keema pav (2 pav)', sub: '', kcal: 550, p: 35, f: 28, c: 40, fiber: 2, cat: 'balanced', tags: ['lunch'], cuisine: 'indian' },
-  { name: 'Prawn curry + rice', sub: '250g prawns, coconut milk curry, 1 cup rice — coconut amount varies', kcal: 710, p: 47, f: 25, c: 66, fiber: 2, cat: 'balanced', tags: ['dinner', 'needs-verification'], cuisine: 'indian' },
-  { name: 'Butter chicken + 2 roti', sub: 'home version — needs verification (cream/butter)', kcal: 700, p: 45, f: 32, c: 52, fiber: 3, cat: 'balanced', tags: ['dinner', 'needs-verification'], cuisine: 'indian' },
+  { name: 'Boiled eggs × 3', sub: '', kcal: 215, p: 18, f: 15, c: 1, fiber: 0, cat: 'balanced', tags: ['breakfast', 'snack', 'staple'], cuisine: 'generic' },
+  { name: 'Protein bar', sub: 'adjust to your brand', kcal: 220, p: 20, f: 8, c: 22, fiber: 3, cat: 'balanced', tags: ['snack'], cuisine: 'generic' },
+  { name: 'Grilled chicken sandwich', sub: 'grilled breast, bun, salad', kcal: 450, p: 38, f: 12, c: 45, fiber: 3, cat: 'balanced', tags: ['lunch'], cuisine: 'american' },
+  { name: 'Cheeseburger (single)', sub: 'beef patty, cheese, bun', kcal: 540, p: 34, f: 28, c: 38, fiber: 2, cat: 'balanced', tags: ['dinner', 'treat'], cuisine: 'american' },
+  { name: 'Turkey & cheese sandwich', sub: 'deli turkey, cheese, bread', kcal: 400, p: 30, f: 14, c: 40, fiber: 3, cat: 'balanced', tags: ['lunch'], cuisine: 'american' },
+  { name: 'Caesar salad with chicken', sub: 'grilled chicken, romaine, dressing', kcal: 400, p: 35, f: 24, c: 12, fiber: 3, cat: 'balanced', tags: ['lunch'], cuisine: 'american' },
+  { name: 'Scrambled eggs + toast', sub: '2 eggs, 1 slice toast', kcal: 340, p: 21, f: 17, c: 26, fiber: 2, cat: 'balanced', tags: ['breakfast'], cuisine: 'american' },
+  { name: 'Buffalo chicken wrap', sub: 'chicken, hot sauce, tortilla', kcal: 480, p: 35, f: 20, c: 40, fiber: 3, cat: 'balanced', tags: ['lunch'], cuisine: 'american' },
+  { name: 'Protein pancakes (3)', sub: 'oat + whey batter', kcal: 380, p: 30, f: 10, c: 45, fiber: 3, cat: 'balanced', tags: ['breakfast'], cuisine: 'american' },
+  { name: 'Greek chicken + roasted veg', sub: 'lemon oregano, olive oil', kcal: 450, p: 40, f: 26, c: 14, fiber: 3, cat: 'balanced', tags: ['dinner'], cuisine: 'mediterranean' },
+  { name: 'Grilled salmon + salad', sub: 'salmon fillet, mixed greens', kcal: 400, p: 38, f: 24, c: 6, fiber: 2, cat: 'balanced', tags: ['dinner'], cuisine: 'mediterranean' },
+  { name: 'Chicken souvlaki + pita', sub: 'skewers, pita, tzatziki', kcal: 520, p: 42, f: 18, c: 45, fiber: 3, cat: 'balanced', tags: ['lunch'], cuisine: 'mediterranean' },
+  { name: 'Pasta with chicken & pesto', sub: '1 plate', kcal: 620, p: 40, f: 24, c: 60, fiber: 4, cat: 'balanced', tags: ['dinner'], cuisine: 'mediterranean' },
+  { name: 'Teriyaki chicken + rice', sub: 'glazed thigh, 1 cup rice', kcal: 605, p: 47, f: 13, c: 76, fiber: 1, cat: 'balanced', tags: ['dinner'], cuisine: 'asian' },
+  { name: 'Chicken stir fry', sub: 'thigh, veg, 1 tbsp oil', kcal: 460, p: 42, f: 26, c: 16, fiber: 3, cat: 'balanced', tags: ['dinner'], cuisine: 'asian' },
+  { name: 'Tofu & veg stir fry', sub: 'firm tofu, mixed veg, soy', kcal: 360, p: 22, f: 18, c: 28, fiber: 4, cat: 'balanced', tags: ['dinner', 'vegetarian'], cuisine: 'asian' },
+  { name: 'Steamed dumplings (6)', sub: 'pork or chicken', kcal: 300, p: 18, f: 10, c: 34, fiber: 2, cat: 'balanced', tags: ['lunch'], cuisine: 'asian' },
+  { name: 'Miso soup + edamame', sub: '1 bowl + 1 cup pods', kcal: 180, p: 14, f: 6, c: 14, fiber: 5, cat: 'balanced', tags: ['snack', 'side'], cuisine: 'asian' },
+  { name: 'Beef & broccoli', sub: 'with light sauce, no rice', kcal: 480, p: 35, f: 24, c: 28, fiber: 3, cat: 'balanced', tags: ['dinner'], cuisine: 'asian' },
+  { name: 'Chicken tacos × 3', sub: 'soft tortillas, toppings', kcal: 520, p: 40, f: 20, c: 45, fiber: 5, cat: 'balanced', tags: ['dinner'], cuisine: 'mexican' },
+  { name: 'Burrito bowl', sub: 'chicken, rice, beans, salsa', kcal: 600, p: 45, f: 18, c: 60, fiber: 9, cat: 'balanced', tags: ['lunch', 'complete'], cuisine: 'mexican' },
+  { name: 'Chicken fajitas', sub: 'peppers, onions, no tortilla', kcal: 480, p: 42, f: 18, c: 35, fiber: 4, cat: 'balanced', tags: ['dinner'], cuisine: 'mexican' },
+  { name: 'Chili con carne', sub: 'beef, kidney beans, tomato', kcal: 530, p: 40, f: 24, c: 32, fiber: 7, cat: 'balanced', tags: ['dinner'], cuisine: 'mexican' },
+  { name: 'Beef enchiladas', sub: '2, sauce + cheese', kcal: 620, p: 38, f: 30, c: 45, fiber: 5, cat: 'balanced', tags: ['dinner'], cuisine: 'mexican' },
+  { name: 'Quesadilla (chicken & cheese)', sub: 'flour tortilla, grilled', kcal: 500, p: 32, f: 26, c: 35, fiber: 3, cat: 'balanced', tags: ['lunch'], cuisine: 'mexican' },
   { name: 'Paneer tikka 200g', sub: 'grilled, yogurt marinade', kcal: 350, p: 25, f: 24, c: 8, fiber: 0, cat: 'balanced', tags: ['dinner', 'vegetarian'], cuisine: 'indian' },
-  { name: 'Chicken shawarma roll', sub: 'takeaway, single roll', kcal: 420, p: 28, f: 16, c: 40, fiber: 2, cat: 'balanced', tags: ['lunch', 'takeaway'], cuisine: 'middle-eastern' },
-  { name: 'Overnight oats 100g', sub: 'check label — verify total carbs vs sugar', kcal: 134, p: 8, f: 3, c: 19, fiber: 3, cat: 'balanced', tags: ['breakfast', 'needs-verification'], cuisine: 'generic' },
-  { name: 'Protein bar (generic)', sub: 'adjust to your specific brand', kcal: 220, p: 20, f: 8, c: 22, fiber: 3, cat: 'balanced', tags: ['snack'], cuisine: 'generic' },
-  { name: 'Prawn & chive dumplings', sub: '4 pieces', kcal: 200, p: 14, f: 5, c: 22, fiber: 1, cat: 'balanced', tags: ['lunch', 'dim sum'], cuisine: 'asian' },
-  { name: 'Siu mai', sub: 'pork/prawn, 4 pieces', kcal: 240, p: 16, f: 14, c: 12, fiber: 1, cat: 'balanced', tags: ['lunch', 'dim sum'], cuisine: 'asian' },
-  { name: 'Tom kha gai', sub: 'chicken coconut soup, 1 bowl', kcal: 350, p: 22, f: 22, c: 14, fiber: 2, cat: 'balanced', tags: ['dinner', 'thai'], cuisine: 'asian' },
+  { name: 'Butter chicken + 2 roti', sub: 'cream/butter — varies', kcal: 700, p: 45, f: 32, c: 52, fiber: 3, cat: 'balanced', tags: ['dinner'], cuisine: 'indian' },
+  { name: 'Chicken shawarma plate', sub: 'chicken, hummus, salad, pita', kcal: 550, p: 42, f: 22, c: 45, fiber: 3, cat: 'balanced', tags: ['lunch'], cuisine: 'middle-eastern' },
+  { name: 'Chicken shawarma wrap', sub: 'single wrap', kcal: 420, p: 28, f: 16, c: 40, fiber: 2, cat: 'balanced', tags: ['lunch', 'takeaway'], cuisine: 'middle-eastern' },
+  { name: 'Lamb kofta kebab', sub: 'grilled spiced mince', kcal: 380, p: 32, f: 26, c: 4, fiber: 0, cat: 'balanced', tags: ['dinner'], cuisine: 'middle-eastern' },
+  { name: 'Chicken kebab plate + salad', sub: 'grilled chicken, salad', kcal: 480, p: 45, f: 22, c: 20, fiber: 4, cat: 'balanced', tags: ['dinner'], cuisine: 'middle-eastern' },
+  { name: 'Grilled halloumi 100g', sub: 'pan-seared', kcal: 320, p: 21, f: 26, c: 2, fiber: 0, cat: 'balanced', tags: ['side', 'vegetarian'], cuisine: 'middle-eastern' },
 
   // === Fillers (< 6 g/100kcal · carbs/fat/fiber) ===
-  { name: 'Mutton rogan josh + 2 roti', sub: '200g bone-in (~130g meat), onion-tomato gravy', kcal: 660, p: 35, f: 34, c: 52, fiber: 3, cat: 'filler', tags: ['dinner'], cuisine: 'indian' },
-  { name: 'Chicken biryani', sub: 'home, moderate ghee — restaurant varies wildly', kcal: 700, p: 35, f: 30, c: 75, fiber: 2, cat: 'filler', tags: ['lunch', 'dinner', 'low-confidence'], cuisine: 'indian' },
-  { name: 'Tempura prawn sushi (1 roll, 8 pcs)', sub: 'sushi is a protein desert — most eat 2+ rolls', kcal: 550, p: 17, f: 19, c: 72, fiber: 1, cat: 'filler', tags: ['dinner', 'takeaway', 'debt'], cuisine: 'asian' },
-  { name: 'Toor dal (1 katori)', sub: '~200g cooked, 1 tsp ghee tadka', kcal: 255, p: 14, f: 6, c: 34, fiber: 4, cat: 'filler', tags: ['dinner', 'indian', 'high-confidence', 'staple'], cuisine: 'indian' },
-  { name: 'Dal + roti + jackfruit sabzi', sub: 'full thali: dal, fried pata sabzi, 3.5 small roti', kcal: 810, p: 25, f: 23.5, c: 125, fiber: 11, cat: 'filler', tags: ['dinner', 'indian', 'complete', 'staple'], cuisine: 'indian' },
-  { name: 'Chole + 2 puri', sub: 'home, soaked chickpeas, wet gravy, deep fried puri', kcal: 483, p: 14, f: 22, c: 59, fiber: 8, cat: 'filler', tags: ['lunch', 'dinner', 'indian'], cuisine: 'indian' },
-  { name: 'Chole + 2 roti', sub: 'leftover version, chapati instead of puri', kcal: 483, p: 16, f: 14, c: 75, fiber: 10, cat: 'filler', tags: ['lunch', 'dinner', 'indian'], cuisine: 'indian' },
-  { name: 'Rajma + rice', sub: 'home, same cook as chole', kcal: 533, p: 15, f: 10.5, c: 93, fiber: 6, cat: 'filler', tags: ['lunch', 'dinner', 'indian'], cuisine: 'indian' },
-  { name: 'Pav bhaji (home, 2 pav)', sub: 'no peas, light butter smear, home-cooked', kcal: 465, p: 10, f: 20, c: 61, fiber: 4, cat: 'filler', tags: ['dinner', 'indian'], cuisine: 'indian' },
-  { name: 'Bean rice (bean-heavy)', sub: 'more beans than rice, side dish', kcal: 230, p: 11, f: 3, c: 40, fiber: 7, cat: 'filler', tags: ['side'], cuisine: 'tex-mex' },
-  { name: 'Dal + rice', sub: '1 katori toor dal + 1 cup rice', kcal: 515, p: 19, f: 7, c: 92, fiber: 4, cat: 'filler', tags: ['lunch', 'dinner', 'indian'], cuisine: 'indian' },
-  { name: 'Tofu bhurji + 2 pav', sub: '', kcal: 450, p: 22, f: 18, c: 45, fiber: 3, cat: 'filler', tags: ['breakfast'], cuisine: 'indian' },
-  { name: 'Tempura prawn sushi (8 pieces)', sub: 'tempura prawn maki — protein debt, log accordingly', kcal: 510, p: 18, f: 14, c: 74, fiber: 1, cat: 'filler', tags: ['takeaway', 'treat'], cuisine: 'asian' },
-  { name: 'Bun maska', sub: '', kcal: 220, p: 4, f: 8, c: 32, fiber: 1, cat: 'filler', tags: ['snack', 'breakfast'], cuisine: 'indian' },
-  { name: 'Chocolate milk (1 mug)', sub: 'non-negotiable', kcal: 180, p: 8, f: 5, c: 26, fiber: 0, cat: 'filler', tags: ['breakfast', 'snack', 'non-negotiable', 'staple'], cuisine: 'generic' },
-  { name: 'Banana', sub: '', kcal: 105, p: 1, f: 0, c: 27, fiber: 3, cat: 'filler', tags: ['snack', 'high-confidence', 'staple'], cuisine: 'generic' },
-  { name: 'Mango (Alphonso)', sub: '', kcal: 150, p: 1, f: 0, c: 35, fiber: 3, cat: 'filler', tags: ['snack'], cuisine: 'generic' },
-  { name: 'Nuts (30g handful)', sub: '', kcal: 180, p: 5, f: 16, c: 6, fiber: 2, cat: 'filler', tags: ['snack', 'fat-filler'], cuisine: 'generic' },
-  { name: 'Roasted chana 50g', sub: '', kcal: 180, p: 10, f: 3, c: 30, fiber: 5, cat: 'filler', tags: ['snack'], cuisine: 'indian' },
-  { name: 'Salt lassi (1 glass)', sub: '', kcal: 150, p: 8, f: 5, c: 18, fiber: 0, cat: 'filler', tags: ['snack', 'drink'], cuisine: 'indian' },
+  { name: 'Oatmeal', sub: '40g oats + milk', kcal: 250, p: 11, f: 6, c: 40, fiber: 4, cat: 'filler', tags: ['breakfast', 'staple'], cuisine: 'generic' },
+  { name: 'Rice (1 cup cooked)', sub: '', kcal: 260, p: 5, f: 1, c: 58, fiber: 0, cat: 'filler', tags: ['side', 'staple'], cuisine: 'generic' },
+  { name: 'Banana', sub: '', kcal: 105, p: 1, f: 0, c: 27, fiber: 3, cat: 'filler', tags: ['snack', 'staple'], cuisine: 'generic' },
+  { name: 'Mixed nuts (30g)', sub: '', kcal: 180, p: 5, f: 16, c: 6, fiber: 2, cat: 'filler', tags: ['snack'], cuisine: 'generic' },
   { name: 'Peanut butter toast (1 slice)', sub: '', kcal: 250, p: 9, f: 14, c: 22, fiber: 2, cat: 'filler', tags: ['breakfast', 'snack'], cuisine: 'generic' },
-  { name: 'Roti (6 inch, plain)', sub: '', kcal: 80, p: 2.5, f: 0.8, c: 16, fiber: 1, cat: 'filler', tags: ['side', 'staple'], cuisine: 'generic' },
-  { name: 'Rice (1 cup cooked)', sub: '', kcal: 260, p: 5, f: 1, c: 58, fiber: 0, cat: 'filler', tags: ['side', 'high-confidence', 'staple'], cuisine: 'generic' },
-  { name: 'Creatine 5g', sub: 'goes in shake, zero macros', kcal: 0, p: 0, f: 0, c: 0, fiber: 0, cat: 'filler', tags: ['supplement'], cuisine: 'generic' },
-  { name: '4 eggs bhurji + pav', sub: '', kcal: 520, p: 30, f: 25, c: 40, fiber: 2, cat: 'filler', tags: ['breakfast'], cuisine: 'indian' },
-  { name: 'Paneer kathi roll', sub: '', kcal: 430, p: 22, f: 20, c: 38, fiber: 2, cat: 'filler', tags: ['snack'], cuisine: 'indian' },
-  { name: 'Palak paneer', sub: '1 cup, restaurant-style', kcal: 410, p: 19, f: 32, c: 11, fiber: 5, cat: 'filler', tags: ['dinner', 'indian', 'vegetarian'], cuisine: 'indian' },
-  { name: 'Baked potato', sub: '1 medium, plain', kcal: 170, p: 4, f: 0, c: 38, fiber: 4, cat: 'filler', tags: ['side'], cuisine: 'generic' },
-  { name: 'Cheung fun', sub: 'shrimp, 3 rolls', kcal: 320, p: 14, f: 4, c: 55, fiber: 2, cat: 'filler', tags: ['lunch', 'dim sum'], cuisine: 'asian' },
-  { name: 'Char siu bao', sub: 'BBQ pork bun, 1 piece', kcal: 160, p: 7, f: 4, c: 22, fiber: 1, cat: 'filler', tags: ['lunch', 'dim sum'], cuisine: 'asian' },
-  { name: 'Thai green curry chicken', sub: 'with rice, 1 plate', kcal: 620, p: 28, f: 28, c: 57, fiber: 4, cat: 'filler', tags: ['dinner', 'thai'], cuisine: 'asian' },
-  { name: 'Thai massaman beef', sub: 'with rice, 1 plate', kcal: 700, p: 30, f: 35, c: 65, fiber: 5, cat: 'filler', tags: ['dinner', 'thai'], cuisine: 'asian' },
-  { name: 'Thai prawn curry', sub: 'with rice, 1 plate', kcal: 530, p: 28, f: 22, c: 55, fiber: 3, cat: 'filler', tags: ['dinner', 'thai'], cuisine: 'asian' },
-  { name: 'Pad thai', sub: 'chicken, 1 plate', kcal: 580, p: 28, f: 22, c: 65, fiber: 4, cat: 'filler', tags: ['dinner', 'thai'], cuisine: 'asian' },
+  { name: 'Apple', sub: '', kcal: 95, p: 0, f: 0, c: 25, fiber: 4, cat: 'filler', tags: ['snack'], cuisine: 'generic' },
+  { name: 'Mac & cheese (1 cup)', sub: '', kcal: 380, p: 14, f: 18, c: 40, fiber: 2, cat: 'filler', tags: ['side', 'treat'], cuisine: 'american' },
+  { name: 'Baked potato + cheese', sub: '1 medium', kcal: 280, p: 8, f: 8, c: 45, fiber: 4, cat: 'filler', tags: ['side'], cuisine: 'american' },
+  { name: 'Greek salad with feta', sub: 'no protein added', kcal: 280, p: 9, f: 22, c: 12, fiber: 4, cat: 'filler', tags: ['lunch', 'side'], cuisine: 'mediterranean' },
+  { name: 'Pasta marinara (1 plate)', sub: 'no meat', kcal: 480, p: 14, f: 10, c: 80, fiber: 5, cat: 'filler', tags: ['dinner'], cuisine: 'mediterranean' },
+  { name: 'Tzatziki + veg sticks', sub: '', kcal: 120, p: 4, f: 8, c: 8, fiber: 2, cat: 'filler', tags: ['snack'], cuisine: 'mediterranean' },
+  { name: 'Minestrone soup (1 bowl)', sub: '', kcal: 220, p: 9, f: 6, c: 32, fiber: 6, cat: 'filler', tags: ['lunch'], cuisine: 'mediterranean' },
+  { name: 'Caprese (mozzarella + tomato)', sub: '', kcal: 280, p: 16, f: 20, c: 8, fiber: 2, cat: 'filler', tags: ['side'], cuisine: 'mediterranean' },
+  { name: 'Pad thai (chicken)', sub: '1 plate', kcal: 580, p: 28, f: 22, c: 65, fiber: 4, cat: 'filler', tags: ['dinner'], cuisine: 'asian' },
+  { name: 'Thai green curry chicken + rice', sub: '1 plate', kcal: 620, p: 28, f: 28, c: 57, fiber: 4, cat: 'filler', tags: ['dinner'], cuisine: 'asian' },
+  { name: 'Sushi rolls (8 pcs)', sub: 'mixed maki', kcal: 350, p: 14, f: 6, c: 60, fiber: 2, cat: 'filler', tags: ['lunch', 'takeaway'], cuisine: 'asian' },
+  { name: 'Chicken fried rice', sub: '1 plate', kcal: 560, p: 28, f: 18, c: 70, fiber: 2, cat: 'filler', tags: ['dinner'], cuisine: 'asian' },
+  { name: 'Black beans + rice', sub: 'side dish', kcal: 360, p: 14, f: 4, c: 66, fiber: 10, cat: 'filler', tags: ['side'], cuisine: 'mexican' },
+  { name: 'Guacamole + chips', sub: '', kcal: 320, p: 4, f: 22, c: 28, fiber: 6, cat: 'filler', tags: ['snack', 'treat'], cuisine: 'mexican' },
+  { name: 'Refried beans (1 cup)', sub: '', kcal: 220, p: 12, f: 4, c: 36, fiber: 9, cat: 'filler', tags: ['side'], cuisine: 'mexican' },
+  { name: 'Dal + rice', sub: '1 bowl dal + 1 cup rice', kcal: 515, p: 19, f: 7, c: 92, fiber: 4, cat: 'filler', tags: ['lunch', 'dinner'], cuisine: 'indian' },
+  { name: 'Chickpea curry (chole) + 2 roti', sub: 'wet gravy, chapati', kcal: 483, p: 16, f: 14, c: 75, fiber: 10, cat: 'filler', tags: ['lunch', 'dinner'], cuisine: 'indian' },
+  { name: 'Rajma (kidney beans) + rice', sub: '', kcal: 533, p: 15, f: 10.5, c: 93, fiber: 6, cat: 'filler', tags: ['lunch', 'dinner'], cuisine: 'indian' },
+  { name: 'Chicken biryani', sub: 'moderate ghee — varies', kcal: 700, p: 35, f: 30, c: 75, fiber: 2, cat: 'filler', tags: ['lunch', 'dinner'], cuisine: 'indian' },
+  { name: 'Roti (6 inch, plain)', sub: '', kcal: 80, p: 2.5, f: 0.8, c: 16, fiber: 1, cat: 'filler', tags: ['side', 'staple'], cuisine: 'indian' },
+  { name: 'Palak paneer + rice', sub: 'spinach + paneer, 1 cup rice', kcal: 600, p: 22, f: 30, c: 55, fiber: 6, cat: 'filler', tags: ['dinner', 'vegetarian'], cuisine: 'indian' },
+  { name: 'Falafel wrap', sub: 'falafel, salad, tahini, pita', kcal: 450, p: 15, f: 20, c: 55, fiber: 8, cat: 'filler', tags: ['lunch', 'vegetarian'], cuisine: 'middle-eastern' },
+  { name: 'Hummus + pita', sub: '', kcal: 320, p: 10, f: 14, c: 40, fiber: 6, cat: 'filler', tags: ['snack', 'side'], cuisine: 'middle-eastern' },
+  { name: 'Tabbouleh salad', sub: 'bulgur, parsley, tomato', kcal: 180, p: 4, f: 10, c: 20, fiber: 4, cat: 'filler', tags: ['side'], cuisine: 'middle-eastern' },
+  { name: 'Lentil soup (1 bowl)', sub: '', kcal: 230, p: 12, f: 5, c: 34, fiber: 8, cat: 'filler', tags: ['lunch'], cuisine: 'middle-eastern' },
+  { name: 'Baba ganoush + pita', sub: 'smoked eggplant dip', kcal: 280, p: 7, f: 14, c: 32, fiber: 5, cat: 'filler', tags: ['snack'], cuisine: 'middle-eastern' },
 ];
 
 const CATEGORIES = [
@@ -1996,12 +1996,13 @@ const CATEGORIES = [
 ];
 
 const CUISINES = [
-  { key: 'indian',          label: 'Indian',          glyph: 'IN' },
-  { key: 'asian',           label: 'Asian',           glyph: 'AS' },
-  { key: 'tex-mex',         label: 'Tex-Mex',         glyph: 'TM' },
-  { key: 'middle-eastern',  label: 'Middle Eastern',  glyph: 'ME' },
-  { key: 'continental',     label: 'Continental',     glyph: 'CN' },
   { key: 'generic',         label: 'Generic',         glyph: 'GE' },
+  { key: 'american',        label: 'American',        glyph: 'US' },
+  { key: 'mediterranean',   label: 'Mediterranean',   glyph: 'MD' },
+  { key: 'asian',           label: 'Asian',           glyph: 'AS' },
+  { key: 'mexican',         label: 'Mexican',         glyph: 'MX' },
+  { key: 'indian',          label: 'Indian',          glyph: 'IN' },
+  { key: 'middle-eastern',  label: 'Middle Eastern',  glyph: 'ME' },
 ];
 
 function isStaple(p) { return Array.isArray(p.tags) && p.tags.includes('staple'); }
@@ -2024,7 +2025,6 @@ const BUILDER_COMPONENTS = [
   { id: 'paneer',            name: 'Paneer',                  group: 'protein', sub: 'Veg protein',defaultUnit: 'g',     units: ['g'],            defaultQty: 100, step: 50, macros: { kcal: 265, p: 18, f: 20, c: 3, fiber: 0 } },
   { id: 'tofu',              name: 'Tofu (firm)',             group: 'protein', sub: 'Veg protein',defaultUnit: 'g',     units: ['g'],            defaultQty: 100, step: 50, macros: { kcal: 145, p: 15, f: 8, c: 4, fiber: 0 } },
   { id: 'greek-yogurt',      name: 'Greek yogurt',            group: 'protein', sub: 'Dairy',      defaultUnit: 'g',     units: ['g'],            defaultQty: 100, step: 50, macros: { kcal: 65, p: 10, f: 2, c: 4, fiber: 0 } },
-  { id: 'hung-curd',         name: 'Hung curd',               group: 'protein', sub: 'Dairy',      defaultUnit: 'g',     units: ['g'],            defaultQty: 100, step: 50, macros: { kcal: 65, p: 10, f: 2, c: 4, fiber: 0 } },
   { id: 'whole-milk',        name: 'Whole milk',              group: 'protein', sub: 'Dairy',      defaultUnit: 'ml',    units: ['ml'],           defaultQty: 100, step: 50, macros: { kcal: 60, p: 3, f: 3, c: 5, fiber: 0 } },
   { id: 'skim-milk',         name: 'Skim milk',               group: 'protein', sub: 'Dairy',      defaultUnit: 'ml',    units: ['ml'],           defaultQty: 100, step: 50, macros: { kcal: 35, p: 3.5, f: 0, c: 5, fiber: 0 } },
   { id: 'cheese-shredded',   name: 'Cheese (shredded)',       group: 'protein', sub: 'Dairy',      defaultUnit: 'g',     units: ['g'],            defaultQty: 30,  step: 10, macros: { kcal: 110, p: 7, f: 9, c: 1, fiber: 0 } },
@@ -2033,7 +2033,7 @@ const BUILDER_COMPONENTS = [
   { id: 'rajma',             name: 'Rajma / kidney beans (cooked)', group: 'protein', sub: 'Legumes', defaultUnit: 'g',  units: ['g', 'cup'],     defaultQty: 100, step: 50, unitFactor: { g: 1, cup: 200 }, macros: { kcal: 115, p: 6, f: 0.5, c: 20, fiber: 4 } },
   { id: 'black-beans',       name: 'Black beans (cooked)',    group: 'protein', sub: 'Legumes',    defaultUnit: 'g',     units: ['g', 'cup'],     defaultQty: 100, step: 50, unitFactor: { g: 1, cup: 200 }, macros: { kcal: 130, p: 9, f: 0.5, c: 24, fiber: 7 } },
   { id: 'chocolate-milk',    name: 'Chocolate milk',          group: 'protein', sub: 'Drinks',     defaultUnit: 'mug',   units: ['mug', 'ml'],    defaultQty: 1,   step: 0.5, unitFactor: { mug: 1, ml: 1 / 250 }, macros: { kcal: 180, p: 8, f: 5, c: 26, fiber: 0 } },
-  { id: 'salt-lassi',        name: 'Salt lassi',              group: 'protein', sub: 'Drinks',     defaultUnit: 'glass', units: ['glass', 'ml'],  defaultQty: 1,   step: 0.5, unitFactor: { glass: 1, ml: 1 / 250 }, macros: { kcal: 150, p: 8, f: 5, c: 18, fiber: 0 } },
+  { id: 'salt-lassi',        name: 'Yogurt drink (lassi)',    group: 'protein', sub: 'Drinks',     defaultUnit: 'glass', units: ['glass', 'ml'],  defaultQty: 1,   step: 0.5, unitFactor: { glass: 1, ml: 1 / 250 }, macros: { kcal: 150, p: 8, f: 5, c: 18, fiber: 0 } },
   { id: 'whey',              name: 'Whey protein',            group: 'protein', sub: 'Supplement', defaultUnit: 'scoop', units: ['scoop', 'g'],   defaultQty: 1,   step: 0.5, unitFactor: { scoop: 1, g: 1 / 30 }, macros: { kcal: 120, p: 25, f: 2, c: 3, fiber: 0 } },
   { id: 'creatine',          name: 'Creatine',                group: 'protein', sub: 'Supplement', defaultUnit: 'g',     units: ['g'],            defaultQty: 5,   step: 1, macros: { kcal: 0, p: 0, f: 0, c: 0, fiber: 0 } },
 
@@ -2041,23 +2041,22 @@ const BUILDER_COMPONENTS = [
   { id: 'rice-white',        name: 'Rice (white, cooked)',    group: 'carb', sub: 'Grains',     defaultUnit: 'g',  units: ['g', 'cup'],   defaultQty: 100, step: 50, unitFactor: { g: 1, cup: 200 }, macros: { kcal: 130, p: 2.5, f: 0.5, c: 29, fiber: 0 } },
   { id: 'sushi-rice',        name: 'Sushi rice (cooked)',     group: 'carb', sub: 'Grains',     defaultUnit: 'g',  units: ['g'],          defaultQty: 100, step: 50, macros: { kcal: 140, p: 2.5, f: 0.5, c: 31, fiber: 0 } },
   { id: 'oats-dry',          name: 'Oats (dry)',              group: 'carb', sub: 'Grains',     defaultUnit: 'g',  units: ['g'],          defaultQty: 30,  step: 10, macros: { kcal: 115, p: 4, f: 2, c: 20, fiber: 3 } },
-  { id: 'milld-flour',       name: 'Mill\'d high-protein flour', group: 'carb', sub: 'Flours',  defaultUnit: 'g',  units: ['g'],          defaultQty: 100, step: 25, macros: { kcal: 387, p: 46, f: 2.3, c: 45.5, fiber: 9 } },
+  { id: 'hp-flour',          name: 'High-protein flour',      group: 'carb', sub: 'Flours',  defaultUnit: 'g',  units: ['g'],          defaultQty: 100, step: 25, macros: { kcal: 387, p: 46, f: 2.3, c: 45.5, fiber: 9 } },
   { id: 'roti',              name: 'Roti (plain, 6")',        group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 0.5, macros: { kcal: 80, p: 2.5, f: 0.8, c: 16, fiber: 1 } },
-  { id: 'milld-roti',        name: 'Mill\'d roti (6")',       group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 0.5, macros: { kcal: 97, p: 11.5, f: 0.6, c: 11.4, fiber: 2.3 } },
+  { id: 'hp-roti',           name: 'High-protein roti (6")',  group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 0.5, macros: { kcal: 97, p: 11.5, f: 0.6, c: 11.4, fiber: 2.3 } },
   { id: 'puri',              name: 'Puri',                    group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 1, macros: { kcal: 100, p: 2, f: 5, c: 12, fiber: 0.5 } },
   { id: 'naan',              name: 'Naan',                    group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 0.5, macros: { kcal: 260, p: 8, f: 5, c: 45, fiber: 2 } },
   { id: 'pav',               name: 'Pav',                     group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 1, macros: { kcal: 110, p: 3, f: 2, c: 18, fiber: 1 } },
   { id: 'bread-toast',       name: 'Bread / toast',           group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 1, macros: { kcal: 80, p: 3, f: 1, c: 14, fiber: 1 } },
   { id: 'hp-tortilla',       name: 'High-protein tortilla',   group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 1, macros: { kcal: 100, p: 12, f: 3, c: 10, fiber: 5 } },
   { id: 'flour-tortilla',    name: 'Regular flour tortilla',  group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 1, macros: { kcal: 100, p: 2, f: 3, c: 16, fiber: 1 } },
-  { id: 'milld-tortilla',    name: 'Mill\'d tortilla',        group: 'carb', sub: 'Breads',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 1, macros: { kcal: 116, p: 13.8, f: 0.7, c: 13.6, fiber: 2.7 } },
   { id: 'egg-noodles',       name: 'Egg noodles (cooked)',    group: 'carb', sub: 'Pasta',      defaultUnit: 'g',  units: ['g'],          defaultQty: 100, step: 50, macros: { kcal: 130, p: 4.5, f: 1, c: 25, fiber: 1 } },
   { id: 'lentil-pasta',      name: 'Lentil pasta (dry)',      group: 'carb', sub: 'Pasta',      defaultUnit: 'g',  units: ['g'],          defaultQty: 100, step: 25, macros: { kcal: 350, p: 25, f: 2, c: 50, fiber: 8 } },
   { id: 'regular-pasta',     name: 'Regular pasta (dry)',     group: 'carb', sub: 'Pasta',      defaultUnit: 'g',  units: ['g'],          defaultQty: 100, step: 25, macros: { kcal: 350, p: 12, f: 2, c: 70, fiber: 3 } },
   { id: 'mashed-potato',     name: 'Mashed potato',           group: 'carb', sub: 'Potato',     defaultUnit: 'g',  units: ['g'],          defaultQty: 100, step: 50, macros: { kcal: 85, p: 2, f: 2, c: 15, fiber: 1 } },
   { id: 'roast-potato',      name: 'Roast potato',            group: 'carb', sub: 'Potato',     defaultUnit: 'g',  units: ['g'],          defaultQty: 100, step: 50, macros: { kcal: 150, p: 2.5, f: 5, c: 24, fiber: 2 } },
   { id: 'banana',            name: 'Banana',                  group: 'carb', sub: 'Fruits',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 0.5, macros: { kcal: 105, p: 1, f: 0, c: 27, fiber: 3 } },
-  { id: 'mango-alphonso',    name: 'Mango (Alphonso)',        group: 'carb', sub: 'Fruits',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 0.5, macros: { kcal: 150, p: 1, f: 0, c: 35, fiber: 3 } },
+  { id: 'mango',             name: 'Mango',                   group: 'carb', sub: 'Fruits',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 0.5, macros: { kcal: 150, p: 1, f: 0, c: 35, fiber: 3 } },
   { id: 'apple',             name: 'Apple',                   group: 'carb', sub: 'Fruits',     defaultUnit: 'pc', units: ['pc'],         defaultQty: 1,   step: 0.5, macros: { kcal: 95, p: 0.5, f: 0, c: 25, fiber: 4 } },
   { id: 'teriyaki-glaze',    name: 'Teriyaki glaze',          group: 'carb', sub: 'Sweet sauce',defaultUnit: 'tbsp', units: ['tbsp'],     defaultQty: 1,   step: 0.5, macros: { kcal: 25, p: 0.5, f: 0, c: 6, fiber: 0 } },
 
@@ -2093,18 +2092,25 @@ const BUILDER_GROUPS = [
   { key: 'fat',     label: 'Fat' },
 ];
 
+// All persisted keys are namespaced so this shared build never collides with
+// another Nutrition app on the same origin (e.g. GitHub Pages project sites
+// all share <user>.github.io). Bump or change NS to fork storage again.
+const NS = 'shared.';
+
 const storage = {
   async get(key) {
+    const k = NS + key;
     if (typeof window !== 'undefined' && window.storage && typeof window.storage.getItem === 'function') {
-      try { return await window.storage.getItem(key); } catch (e) {}
+      try { return await window.storage.getItem(k); } catch (e) {}
     }
-    try { return localStorage.getItem(key); } catch (e) { return null; }
+    try { return localStorage.getItem(k); } catch (e) { return null; }
   },
   async set(key, value) {
+    const k = NS + key;
     if (typeof window !== 'undefined' && window.storage && typeof window.storage.setItem === 'function') {
-      try { await window.storage.setItem(key, value); return; } catch (e) {}
+      try { await window.storage.setItem(k, value); return; } catch (e) {}
     }
-    try { localStorage.setItem(key, value); } catch (e) {}
+    try { localStorage.setItem(k, value); } catch (e) {}
   },
 };
 
@@ -2277,9 +2283,9 @@ function App() {
 
     if (totals.kcal < targets.caloriesFloor) {
       if (hour >= 21) {
-        out.push({ severity: 'bad', msg: <><strong>Below {targets.caloriesFloor.toLocaleString()} kcal floor</strong> — only {Math.round(totals.kcal)} logged. Persistent undereating on Mounjaro+Concerta risks lean mass loss. Eat now, even if not hungry.</> });
+        out.push({ severity: 'bad', msg: <><strong>Below {targets.caloriesFloor.toLocaleString()} kcal floor</strong> — only {Math.round(totals.kcal)} logged. Persistent undereating risks lean-mass loss. Eat now, even if not hungry.</> });
       } else if (hour >= 19) {
-        out.push({ severity: 'bad', msg: <><strong>{Math.round(targets.caloriesFloor - totals.kcal)} kcal below the {targets.caloriesFloor.toLocaleString()} floor</strong> with ~{Math.max(1, 22 - hour)}h left. Stack chocolate milk + nuts + fruit immediately.</> });
+        out.push({ severity: 'bad', msg: <><strong>{Math.round(targets.caloriesFloor - totals.kcal)} kcal below the {targets.caloriesFloor.toLocaleString()} floor</strong> with ~{Math.max(1, 22 - hour)}h left. Stack milk + nuts + fruit immediately.</> });
       } else if (hour >= 17 && totals.kcal < targets.caloriesFloor - 300) {
         out.push({ severity: 'warn', msg: <><strong>Trending toward undershoot.</strong> {Math.round(totals.kcal)} kcal logged with {Math.max(0, 22 - hour)}h left. Plan a real dinner.</> });
       }
@@ -2287,7 +2293,7 @@ function App() {
 
     if (totals.kcal >= targets.caloriesFloor && totals.kcal < targets.caloriesTarget) {
       const need = targets.caloriesTarget - totals.kcal;
-      out.push({ severity: 'info', msg: <><strong>{Math.round(need)} kcal to hit {targets.caloriesTarget.toLocaleString()}.</strong> {need > 500 ? 'Plan a carb/fat-forward meal: rice + legumes, beans + rice, vegetables + bread.' : 'A snack or two closes it: chocolate milk, nuts, fruit.'}</> });
+      out.push({ severity: 'info', msg: <><strong>{Math.round(need)} kcal to hit {targets.caloriesTarget.toLocaleString()}.</strong> {need > 500 ? 'Plan a carb/fat-forward meal: rice + legumes, beans + rice, vegetables + bread.' : 'A snack or two closes it: milk, nuts, fruit.'}</> });
     } else if (totals.kcal < targets.caloriesFloor && hour < 19) {
       const need = targets.caloriesTarget - totals.kcal;
       out.push({ severity: 'info', msg: <><strong>{Math.round(need)} kcal to hit {targets.caloriesTarget.toLocaleString()}.</strong> Eat carb/fat-forward — rice, bread, fruit, nuts.</> });
@@ -2312,7 +2318,7 @@ function App() {
     if (kcalRemaining > 0 && kcalRemaining < 500) {
       if (totals.f < 50) out.push({ severity: 'warn', msg: <><strong>Fat at {Math.round(totals.f)}g</strong> — below hormonal floor. Add nuts, butter, avocado, or cooking oil.</> });
       if (totals.c < 130) out.push({ severity: 'warn', msg: <><strong>Carbs at {Math.round(totals.c)}g</strong> — add rice, bread, fruit, or potato to close the gap.</> });
-      if (totals.fiber < 18) out.push({ severity: 'warn', msg: <><strong>Fiber at {Math.round(totals.fiber)}g</strong> — Mounjaro slows motility. Add beans, vegetables, fruit, or oats.</> });
+      if (totals.fiber < 18) out.push({ severity: 'warn', msg: <><strong>Fiber at {Math.round(totals.fiber)}g</strong> — low fiber can slow digestion. Add beans, vegetables, fruit, or oats.</> });
     }
 
     return out;
@@ -3138,7 +3144,7 @@ function QuickAdd({ presets, savedMeals, onAdd, onRemoveSaved, pulseId }) {
 }
 
 // Recent components persistence (last 6 per folder).
-const RECENT_KEY = 'nutrition.builder.recent.v1';
+const RECENT_KEY = 'shared.nutrition.builder.recent.v1';
 const RECENT_LIMIT = 6;
 function loadRecent() {
   try {
@@ -4332,7 +4338,7 @@ function ArchitectureGuidance() {
     { n: '01', label: 'Protein anchor', meta: '~550 kcal · 60g P', detail: 'shake' },
     { n: '02', label: 'Protein meal',   meta: '400–600 kcal · 40–60g P', detail: 'chicken, fish, eggs, kebabs' },
     { n: '03', label: 'Balance meal',   meta: '~400–500 kcal · 15–20g P', detail: 'rice + legumes, beans + rice, vegetables + bread' },
-    { n: '04', label: 'Snacks/extras',  meta: 'fill remaining', detail: 'chocolate milk, fruit, nuts, Greek yogurt' },
+    { n: '04', label: 'Snacks/extras',  meta: 'fill remaining', detail: 'milk, fruit, nuts, Greek yogurt' },
   ];
   return (
     <div className="card" style={{ marginTop: 10 }}>
